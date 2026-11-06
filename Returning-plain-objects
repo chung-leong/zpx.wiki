@@ -1,0 +1,130 @@
+## Returning structs
+
+When a function returns a struct, it gets converted to a `stdclass`:
+
+```zig
+pub fn @"call get"(_: *@This(), _: struct {}) !Avenger {
+    return .{
+        .superhero_name = "Captain America",
+        .real_name = "Steve Rogers",
+    };
+}
+```
+```php
+<?php
+
+print_r(get());
+
+?>
+```
+```
+stdClass Object
+(
+    [real_name] => Steve Rogers
+    [superhero_name] => Captain America
+    [power] => 4
+)
+```
+
+You can also return an array of structs:
+
+```zig
+pub fn @"call get_two"(_: *@This(), _: struct {}) ![2]Avenger {
+    return .{
+        .{
+            .superhero_name = "Captain America",
+            .real_name = "Steve Rogers",
+        },
+        .{
+            .superhero_name = "Ironman",
+            .real_name = "Tony Stark",
+            .power = .tech,
+        },
+    };
+}
+```
+```php
+<?php
+
+print_r(get_two());
+
+?>
+```
+```
+Array
+(
+    [0] => stdClass Object
+        (
+            [real_name] => Steve Rogers
+            [superhero_name] => Captain America
+            [power] => 4
+        )
+
+    [1] => stdClass Object
+        (
+            [real_name] => Tony Stark
+            [superhero_name] => Ironman
+            [power] => 0
+        )
+
+)
+```
+
+If the array is variable-length, you'll need to create a PHP array manually and return that:
+
+```zig
+pub fn @"call get_multiple"(_: *@This(), args: struct {
+    count: usize,
+}) !*php.Array {
+    const array: *php.Array = .create();
+    for (0..args.count) |_| {
+        array.append(.fromAny(.{
+            .superhero_name = "Multiple Man",
+            .real_name = "Jamie Madrox",
+        }));
+    }
+    return array;
+}
+```
+```php
+<?php
+
+print_r(get_multiple(5));
+
+?>
+```
+```
+Array
+(
+    [0] => stdClass Object
+        (
+            [superhero_name] => Multiple Man
+            [real_name] => Jamie Madrox
+        )
+
+    [1] => stdClass Object
+        (
+            [superhero_name] => Multiple Man
+            [real_name] => Jamie Madrox
+        )
+
+    [2] => stdClass Object
+        (
+            [superhero_name] => Multiple Man
+            [real_name] => Jamie Madrox
+        )
+
+    [3] => stdClass Object
+        (
+            [superhero_name] => Multiple Man
+            [real_name] => Jamie Madrox
+        )
+
+    [4] => stdClass Object
+        (
+            [superhero_name] => Multiple Man
+            [real_name] => Jamie Madrox
+        )
+
+)
+```

@@ -2,6 +2,30 @@
 
 * [Creating a zstd PHP extension in under ten minutes](Creating-a-zstd-PHP-extension-in-under-ten-minutes)
 
-## API Reference
+## User Guide
 
-*under construction*
+* [Installing Zig](Installing-Zig)
+* [Bootstrapping a new extension](Bootstrapping-a-new-extension)
+* [Receiving arguments](Receiving-arguments)
+  * [Strings](Receiving-strings)
+  * [Structured data](Receiving-structured-data)
+  * [Union types](Receiving-union-type-arguments)
+  * [Optional arguments](Making-arguments-optional)
+  * [Named arguments](Receiving-named-arguments)
+  * [References](Receiving-references)
+  * [Variadic functions](Defining-variable-functions)
+* [Returning values](Returning-values)
+  * [Strings](Returning-strings)
+  * [Arrays](Returning-arrays)
+  * [Plain objects](Returning-plain-objects)
+  * [Instances of custom classes](Returning-instances-of-custom-classes)
+* [Outputting data](Outputting-data)
+* [Allocating memory](Allocating-memory)
+* [Defining custom classes](Defining-custom-classes)
+* [Defining custom enumerations](Defining-custom-enumerations)
+* [Defining constants](Defining-constants)
+* [Defining extension ini entries](Defining-extension-ini-entries)
+* [Reporting errors](Reporting-errors)
+* [Compiling extension](Compiling-extension)
+* [Packaging extension](Packaging-extension)
+* [Customizing build menu](Customizing-build-menu)
