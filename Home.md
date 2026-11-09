@@ -1,6 +1,8 @@
 ## Tutorials
 
 * [Creating a zstd PHP extension in under ten minutes](Creating-a-zstd-PHP-extension-in-under-ten-minutes)
+* [Creating a roaring bitmap extension](Creating-a-roaring-bitmap-extension)
+* [Creating a PHP extension with the help of AI](Creating-a-PHP-extension-with-the-help-of-AI)
 
 ## User Guide
 
