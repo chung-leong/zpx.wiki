@@ -1,3 +1,5 @@
+## Defining variadic functions
+
 If you want to define a function that accepts any number of arguments, you have to add the special
 `@"..."` field to the argument struct:
 

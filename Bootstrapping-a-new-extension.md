@@ -1,6 +1,28 @@
 Go to this project's [release page](https://github.com/chung-leong/zig-php-ext/releases) and 
 download the zip file `zig-php-ext-0.17.1`. Extract the directory stored inside to a place of 
-your choosing and give it a new name. The directory will contain the following:
+your choosing and give it a new name. Then open `composer.json` and change the name and 
+version number of the extension. 
+
+```json
+{
+    "name": "mycompany\/hello",
+    "description": "A description of my application",
+    "version": "0.1.0"
+}
+```
+
+The name will appear as part of the dynamically linked library's file. The name in the example
+leads to a file named `php_hello.so` (`.dll` on Windows, `.dylib` on MacOS). If there're dashes
+in the name, they're replaced with underscores.
+
+The name is also used as the prefix for the extension's settings in php.ini. As such, the name 
+shows up in the phpinfo page.
+
+The company name and description are ignored.
+
+## Directory structure
+
+The project root directory initially contains the following:
 
 ```
 ⚙️ build
@@ -17,29 +39,65 @@ your choosing and give it a new name. The directory will contain the following:
 📁 vendor
 ```
 
+`build.php` is the build script and `build` is a shell script that launches it. `package.php` is 
+the packaging script and is launched by `package`. 
 
-By now, we've exhausted the demonstrative possibities of our simple "hello" extension. Let us 
-change it so it does something more useful. We want to make a function that calculates the hash
-of the given data using the 
-[CityHash](https://opensource.googleblog.com/2011/04/introducing-cityhash.html) algorithm. We'll 
-start by changing the name of our extension. This information is retrieved from `composer.json`:
+`build.zig` is the standard Zig build file. You generally do not need to edit it. Edit functions 
+defined in `build.extra.zig` instead when you need to import module or add C include paths.
 
-```json
-{
-    "name": "mycompany\/hello",
-    "description": "A description of my application",
-    "version": "0.1.0"
+`composer.json`, in addition to its usual purpose, doubles as the extension's configuration file. 
+It must be present as both `build.zig` and `build.php` reads it. It may contain special entries 
+for customizing the build menu. Enum types used in the custom menu configuration appear in 
+`composer.zig` (empty initially).
+
+`src` is the sub-directory where the extension's source code is stored. It contains the following
+initially:
+
+```
+extension.zig
+main.zig
+main.c
+📁 include
+📁 php
+```
+
+`extension.zig` is the file that you need to modify while creating your extension. It holds
+function declarations and export declarations for custom classes.
+
+`main.zig` is the extension's root file, its "entry point" so to speak. It's where the custom 
+module is declared:
+
+```zig
+const std = @import("std");
+const config = @import("config");
+const php = @import("php/root.zig");
+
+var module: php.Module.Custom(@import("extension.zig"), .{
+    // ext name and version are extracted from composer.json by build.zig
+    .name = config.ext_name,
+    .version = config.ext_version,
+}) = .init();
+comptime {
+    module.@"export"();
+}
+
+pub fn DllMain(
+    _: std.os.windows.HINSTANCE,
+    _: std.os.windows.DWORD,
+    _: std.os.windows.LPVOID,
+) std.os.windows.BOOL {
+    return if (php.linkWindowsImports()) |_| .TRUE else |_| .FALSE;
 }
 ```
 
-We'll change the name to "city-hash" and bump the version number up to 0.17.0:
+You generally don't need to edit this file.
 
-```json
-{
-    "name": "mycompany\/city-hash",
-    "description": "A description of my application",
-    "version": "0.17.0"
-}
-```
+`main.c` contains workaround code that must be compiled as C. You may choose to put your C 
+own functions here.
 
-Now we'll to get a library file named `php_city_hash.so` (`.dll` on Windows, `.dylib` on MacOS).
+`include` is where C header files are stored. It contains a single file initially--`c.h`. This
+file gets translated by translate-c with the result available as `@import("c")`. You may add 
+your own include statements in this file (edit `getIncludePaths()` in `build.extra.zig` to add
+an include path).
+
+`php` contains zig-php-ext's source code. You'll generally only import `php/root.zig`. 

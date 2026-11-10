@@ -8,6 +8,7 @@
 
 * [Installing Zig](Installing-Zig)
 * [Bootstrapping a new extension](Bootstrapping-a-new-extension)
+* [Defining functions](Defining-functions)
 * [Receiving arguments](Receiving-arguments)
   * [Strings](Receiving-strings)
   * [Structured data](Receiving-structured-data)
@@ -15,7 +16,7 @@
   * [Optional arguments](Making-arguments-optional)
   * [Named arguments](Receiving-named-arguments)
   * [References](Receiving-references)
-  * [Variadic functions](Defining-variable-functions)
+  * [Variadic functions](Receiving-arguments#defining-variadic-functions)
 * [Returning values](Returning-values)
   * [Strings](Returning-strings)
   * [Arrays](Returning-arrays)

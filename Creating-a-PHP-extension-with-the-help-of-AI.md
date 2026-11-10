@@ -70,8 +70,13 @@ on the PHP side: `text`, a string. We simply pass this to the function we got fr
 
 In a bash window, run `./build menu`. Go to the "Optmization level" sub-menu and select 
 "ReleaseFast". This setting creates an extension that runs faster at the expense of higher memory
-usage. Go back to the main menu and select "Build". After a while you should see the path to the 
-newly created dynamic library:
+usage. 
+
+![build menu](img/build-menu-optimize-fast.png)
+
+Go back to the main menu and select "Build". After a while you should see the path to the newly 
+created dynamic library:
+
 
 ```
 Building extension at optimization level "ReleaseFast" for PHP 8.5 (linux/x86_64)
