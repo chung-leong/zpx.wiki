@@ -84,7 +84,7 @@ pub fn getImports(b: *std.Build, args: anytype) []const std.Build.Module.Import 
 
 ## Creating the extension
 
-Open `extension.zig` and replace the placeholder code with the following:
+Open `Extension.zig` and replace the placeholder code with the following:
 
 ```zig
 const std = @import("std");
@@ -225,7 +225,7 @@ We know from its GitHub page that the module provides
 [advanced options](https://github.com/muhammad-fiaz/zstd.zig/tree/0.0.5#advanced-options). Let us
 allow our users to use some of these when compressing data.
 
-Go back to `extension.zig` and change `compress()`:
+Go back to `Extension.zig` and change `compress()`:
 
 ```zig
 pub fn @"call zig\\zstd\\compress"(_: *@This(), allocator: std.mem.Allocator, args: struct {

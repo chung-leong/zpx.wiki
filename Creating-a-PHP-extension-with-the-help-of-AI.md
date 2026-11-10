@@ -50,7 +50,7 @@ Open `composer.json` and change the name of the extension to `gemini`:
 ```
 
 Copy Gemini's code from and save it as `gemini.zig` in the sub-directory `src`. Then open 
-`extension.zig` and replace the boiler-plate code with the following:
+`Extension.zig` and replace the boiler-plate code with the following:
 
 ```zig
 const std = @import("std");
@@ -350,7 +350,7 @@ pub fn ComptimeReplacer(comptime RulesStruct: type) type {
 ```
 
 Copy the above code into `gemini.zig`. To use it, we need to provide `ComptimeReplacer()` with a 
-struct type. We define that in `extension.zig` with the following:
+struct type. We define that in `Extension.zig` with the following:
 
 ```zig
 const StateReplacements = init: {

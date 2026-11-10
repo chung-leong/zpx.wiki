@@ -54,15 +54,16 @@ for customizing the build menu. Enum types used in the custom menu configuration
 initially:
 
 ```
-extension.zig
+Extension.zig
 main.zig
 main.c
 📁 include
 📁 php
 ```
 
-`extension.zig` is the file that you need to modify while creating your extension. It holds
-function declarations and export declarations for custom classes.
+`Extension.zig` is the file that you need to modify when creating your extension. It holds
+function and export declarations. The filename is capitalized per Zig convention as the file 
+itself defines a struct type.
 
 `main.zig` is the extension's root file, its "entry point" so to speak. It's where the custom 
 module is declared:
@@ -72,7 +73,7 @@ const std = @import("std");
 const config = @import("config");
 const php = @import("php/root.zig");
 
-var module: php.Module.Custom(@import("extension.zig"), .{
+var module: php.Module.Custom(@import("Extension.zig"), .{
     // ext name and version are extracted from composer.json by build.zig
     .name = config.ext_name,
     .version = config.ext_version,

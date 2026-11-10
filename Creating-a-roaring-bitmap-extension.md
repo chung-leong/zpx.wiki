@@ -20,7 +20,7 @@ Open `composer.json` and change the name of the extension to `roaring`:
 }
 ```
 
-Open `src/extension.zig` and replace the boilerplate code with the following:
+Open `src/Extension.zig` and replace the boilerplate code with the following:
 
 ```zig
 const php = @import("php/root.zig");
