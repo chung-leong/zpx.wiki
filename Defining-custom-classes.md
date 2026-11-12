@@ -1,113 +1,116 @@
-The parametric type `php.Class.Custom` is used to define a custom class. It accepts a struct type 
-as an argument. Used a `@"export [name]"` declaration to export the class. The name may include
-a namespace: 
+You use `Class.Custom()` to define a custom class. It's a parametric type that accepts a struct 
+type as an argument. This struct defines the custom class's behaviors and contents. Having defined
+it, you export the custom class with an `@"export ..."` declaration in `Extension.zig`:
 
 ```zig
-const std = @import("std");
+const php = @import("php/root.zig");
 
+pub const @"export Point" = php.Class.Custom(struct {
+    x: f64 = 0,
+    y: f64 = 0,
+});
+```
+```
+<?php
+
+$point = new Point;
+print_r($point);
+
+?>
+```
+```
+Point Object
+```
+
+The example above does not do anything. It appears to be an empty object because the struct has no 
+getter functions attached.
+
+## Getters and setters
+
+To declare a property getter, you use a `@"get ..."` declaration. You use a `@"set ..."` 
+decalaration to declare a setter:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Point" = php.Class.Custom(struct {
+    x: f64 = 0,
+    y: f64 = 0,
+
+    pub fn @"get x"(self: *@This()) f64 {
+        return self.x;
+    }
+
+    pub fn @"set x"(self: *@This(), value: f64) void {
+        self.x = value;
+    }
+
+    pub fn @"get y"(self: *@This()) f64 {
+        return self.y;
+    }
+
+    pub fn @"set y"(self: *@This(), value: f64) void {
+        self.y = value;
+    }
+
+    pub fn @"get normal"(self: *@This()) f64 {
+        return @sqrt(self.x * self.x + self.y * self.y);
+    }
+});
+```
+```php
+<?php
+
+$point = new Point(x: 123, y: 456);
+print_r($point);
+```
+```
+Point Object
+(
+    [x] => 123
+    [y] => 456
+    [normal] => 472.29757568719
+)
+```
+
+ZPX provides a pair of helper functions for creating simple getters and setters. The code above
+can be written as follows:
+
+```zig
 const php = @import("php/root.zig");
 const getter = php.Object.getter;
 const setter = php.Object.setter;
 
-pub const @"export marvel\\Avenger" = php.Class.Custom(Avenger);
+pub const @"export Point" = php.Class.Custom(struct {
+    x: f64 = 0,
+    y: f64 = 0,
 
-const Avenger = struct {
-    pub const @"export Power" = Power;
+    pub const @"get x" = getter(@This(), .x);
+    pub const @"set x" = setter(@This(), .x);
+    pub const @"get y" = getter(@This(), .y);
+    pub const @"set y" = setter(@This(), .y);
 
-    pub const @"get real_name" = getter(@This(), .real_name);
-    pub const @"set real_name" = setter(@This(), .real_name);
-    pub const @"get superhero_name" = getter(@This(), .superhero_name);
-    pub const @"set superhero_name" = setter(@This(), .superhero_name);
-
-    pub fn @"get power"(self: *@This()) *php.String {
-        return switch (self.power) {
-            inline else => |tag| php.String.static(@tagName(tag)),
-        };
+    pub fn @"get normal"(self: *@This()) f64 {
+        return @sqrt(self.x * self.x + self.y * self.y);
     }
+});
+```
 
-    pub fn @"set power"(self: *@This(), name: *php.String) !void {
-        self.power = inline for (comptime std.meta.fieldNames(Power)) |field_name| {
-            if (name.matchStatic(field_name)) break @field(Power, field_name);
-        } else return error.InvalidPower;
+When all fields have getters/setters (as in this example), you can use the `@"user auto getters"`
+and `@"user auto setters"` declarations to assign them automatically:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Point" = php.Class.Custom(struct {
+    x: f64 = 0,
+    y: f64 = 0,
+
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    pub fn @"get normal"(self: *@This()) f64 {
+        return @sqrt(self.x * self.x + self.y * self.y);
     }
-
-    pub fn @"call show"(self: *@This(), _: struct {}) void {
-        php.print("{s} = {s} ({})\n", .{
-            self.superhero_name,
-            self.real_name,
-            self.power,
-        });
-    }
-
-    const Power = enum { tech, mutant, occult, alien, training };
-
-    real_name: []const u8 = "",
-    superhero_name: []const u8 = "",
-    power: Power = .training,
-};
-```
-```
-<?php
-
-use marvel\Avenger;
-
-$avenger = new Avenger("Ironman", "Tony Stark", "tech");
-$avenger->show();
-$avenger->power = 'mutant';
-$avenger->show();
-
-?>
-```
-```
-Tony Stark = Ironman (.tech)
-Tony Stark = Ironman (.mutant)
-```
-
-Typically you would have the definition of the custom struct in a separate file.
-
-When the struct doesn't implement `init()` or `initSelf()`, the class's constructor would 
-initialize its fields using its setters, with the arguments in the same order as the setters. In 
-such a case, all fields must have default values. 
-
-If implemented, the initialization function should be either 
-`pub fn init(args: struct { ... }) !@This()` or 
-`pub fn initSelf(self: *@This(), args: struct { ... }) !void`. The argument struct may be omitted.
-Returning an error union is also optional. You'd need to implement `deinit()` as well. 
-
-Named arguments can be used to initialize the object:
-
-```php
-<?php
-
-$avenger = new Avenger(real_name: "Peter Parker", superhero_name: "Antman", power: "tech");
-print_r($avenger);
-
-?>
-```
-```
-marvel\Avenger Object
-(
-    [real_name] => Peter Parker
-    [superhero_name] => Antman
-    [power] => tech
-)
-```
-
-When the struct lacks an `iterate()` method, the default iteration method is used, which returns
-results from every getter function:
-
-```php
-<?php
-
-$avenger = new Avenger(real_name: "Peter Parker", superhero_name: "Antman", power: "tech");
-foreach ($avenger as $key => $value) {
-    echo "$key = $value\n";
-}
-
-?>
-```
-```
-real_name = Peter Parker
-superhero_name = Antman
-power = tech
+});
 ```
