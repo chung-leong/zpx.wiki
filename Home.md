@@ -33,6 +33,7 @@
 * [Defining constants](Defining-constants)
 * [Defining extension ini entries](Defining-extension-ini-entries)
 * [Reporting errors](Reporting-errors)
+* [Performing tasks at startup and shutdown](Performing-tasks-at-startup-and-shutdown)
 * [Compiling extension](Compiling-extension)
 * [Packaging extension](Packaging-extension)
 * [Customizing build menu](Customizing-build-menu)
