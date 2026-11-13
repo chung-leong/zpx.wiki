@@ -1,14 +1,13 @@
 In this exercise we're going to create a PHP extension that adds support for 
 [roaring bitmap](https://en.wikipedia.org/wiki/Bitmap_index). We're going to be using the 
 [zroaring library](https://github.com/archaistvolts/zroaring). It seems the most mature of the 
-available projects and its supports Zig 0.17.0.
+available projects and its supports Zig 0.17.x.
 
 ## Getting started
 
 First, make sure you have the Zig compiler installed on your computer. Then download the latest
-release of zig-php-ext from the project's 
-[release page](https://github.com/chung-leong/zig-php-ext/releases). Unzip the file and rename the
-directory to `roaring`.
+release of ZPX from the project's [release page](https://github.com/chung-leong/zpx/releases). 
+Unzip the file and rename the directory to `roaring`.
 
 Open `composer.json` and change the name of the extension to `roaring`:
 
@@ -553,6 +552,6 @@ don't match for consistency sake.
 ## Conclusion
 
 I hope you managed to follow the code without problems. If you have any question, feel free to 
-ask me in the [discussion](https://github.com/chung-leong/zig-php-ext/discussions) section. With 
+ask me in the [discussion](https://github.com/chung-leong/zpx/discussions) section. With 
 the help of Zig, creating a PHP extension is fairly easy. The possibilities it opens up are 
 endless. This is well worth looking into.

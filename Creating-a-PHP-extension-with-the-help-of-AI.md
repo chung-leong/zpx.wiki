@@ -35,8 +35,8 @@ pub fn isVariableName(text: []const u8) bool {
 ```
 
 That looks right. We'll now create the extension. [Install the Zig compiler](Installing-Zig) if 
-you don't have it yet. Then download the latest release of zig-php-ext from the project's 
-[release page](https://github.com/chung-leong/zig-php-ext/releases). Unzip the file and rename the
+you don't have it yet. Then download the latest release of ZPX from the project's 
+[release page](https://github.com/chung-leong/zpx/releases). Unzip the file and rename the
 directory to `gemini`.
 
 Open `composer.json` and change the name of the extension to `gemini`:
@@ -444,6 +444,8 @@ about 30-40% quicker.
 
 ## Conclusion
 
-I hope you find this exercise interesting. The advent of AI coding assistants has made low-level 
-programming more accessible than ever before. A key aim of this project is to help let you harness 
-this power in creating new, unique solutions.
+I hope you find this exercise interesting. Personally, I'm not a huge fan of vibe-coding. Over
+reliance on agentic coding could lead to totally unmaintainable codebases, in my opinion. When
+used in small doses and in a manner where an AI's abilities compliment the human's programmer's
+skills and experience, it can bring major benefits. PHP programmers generally work at a higher
+level. Having a "partner" who can program at a low level makes perfect sense.

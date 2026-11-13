@@ -17,16 +17,16 @@ curl https://www.zvm.app/install.sh | bash
 irm https://www.zvm.app/install.ps1 | iex
 ```
 
-When it finishes, install Zig 0.17.0:
+When it finishes, install Zig 0.17.1:
 
 ```sh
-zvm install 0.17.0
+zvm install 0.17.1
 ```
 
-## Downloading zig-php-ext
+## Downloading ZPX
 
-Go to this project's [release page](https://github.com/chung-leong/zig-php-ext/releases) and 
-download the zip file `zig-php-ext-0.17.0`. Extract the directory stored inside and rename it to
+Go to this project's [release page](https://github.com/chung-leong/zpx/releases) and 
+download the zip file `zpx-0.17.1`. Extract the directory stored inside and rename it to
 `zig-zstd`. It contains the following:
 
 ```
@@ -243,6 +243,9 @@ pub fn @"call zig\\zstd\\compress"(_: *@This(), allocator: std.mem.Allocator, ar
     });
 }
 ```
+
+We don't know what compression strategies are available. Let us throw a random name in there and 
+see what happens:
 
 ```php
 $compressed = compress($data, strategy: 'worst');

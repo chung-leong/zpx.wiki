@@ -1,5 +1,5 @@
-Go to this project's [release page](https://github.com/chung-leong/zig-php-ext/releases) and 
-download the zip file `zig-php-ext-0.17.1`. Extract the directory stored inside to a place of 
+Go to this project's [release page](https://github.com/chung-leong/zpx/releases) and 
+download the zip file `zpx-0.17.1`. Extract the directory stored inside to a place of 
 your choosing and give it a new name. Then open `composer.json` and change the name and 
 version number of the extension. 
 
@@ -101,4 +101,4 @@ file gets translated by translate-c with the result available as `@import("c")`.
 your own include statements in this file (edit `getIncludePaths()` in `build.extra.zig` to add
 an include path).
 
-`php` contains zig-php-ext's source code. You'll generally only import `php/root.zig`. 
+`php` contains ZPX's source code. You'll generally only import `php/root.zig`. 

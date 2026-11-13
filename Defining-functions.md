@@ -19,7 +19,7 @@ pub fn @"call foobar"(_: *@This()) void {
 }
 ```
 
-Three other special prefixes are used by zig-php-ext: `@"get ..."`, `@"set ..."`, and `@"export ..."`.
+Three other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, and `@"export ..."`.
 
 ## Self pointer
 
@@ -57,4 +57,5 @@ Cześć, Agnieszko!
 On the other hand, the argument struct can be omitted if the function does not accept arguments.
 
 ---
-[Receiving arguments](Receiving-arguments)
+[Receiving arguments](Receiving-arguments) |
+[Defining class methods](Defining-custom-classes#methods)
