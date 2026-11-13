@@ -164,3 +164,6 @@ object(stdClass)#2 (2) {
 Note: PHP 8.4 and below lacks a feature allowing the creation of constant objects. In these
 earlier versions, a struct gets turned into an associative array instead of a `stdclass`. This is
 only applicable to class constants.
+
+---
+[Enumerations](Defining-enumerations)

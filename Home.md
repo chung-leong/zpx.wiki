@@ -1,3 +1,5 @@
+[UNDER CONSTRUCTION]
+
 ## Tutorials
 
 * [Creating a zstd PHP extension in under ten minutes](Creating-a-zstd-PHP-extension-in-under-ten-minutes)
@@ -23,10 +25,11 @@
   * [Arrays](Returning-values#arrays)
   * [Plain objects](Returning-values#plain-objects)
   * [Instances of custom classes](Returning-values#instances-of-custom-classes)
+  * [Tuples](Returning-values#tuples)
 * [Outputting data](Outputting-data)
 * [Allocating memory](Allocating-memory)
 * [Defining custom classes](Defining-custom-classes)
-* [Defining custom enumerations](Defining-custom-enumerations)
+* [Defining enumerations](Defining-enumerations)
 * [Defining constants](Defining-constants)
 * [Defining extension ini entries](Defining-extension-ini-entries)
 * [Reporting errors](Reporting-errors)

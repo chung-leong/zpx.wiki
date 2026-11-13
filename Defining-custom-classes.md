@@ -114,3 +114,16 @@ pub const @"export Point" = php.Class.Custom(struct {
     }
 });
 ```
+
+## Methods
+
+TODO
+
+## Static methods
+
+TODO
+
+---
+[Class constants](Defining-constants#class-constants) |
+[Receiving custom objects](Receiving-arguments#instances-of-custom-classes) | 
+[Returning custom objects](Returning-values#instances-of-custom-classes)
