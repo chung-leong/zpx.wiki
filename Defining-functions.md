@@ -24,7 +24,7 @@ Four other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, `@"use 
 
 ## Namespace
 
-The name given to `@"export ..."` may include a namespace:
+The name given to `@"call ..."` may include a namespace:
 
 ```zig
 const php = @import("php/root.zig");
