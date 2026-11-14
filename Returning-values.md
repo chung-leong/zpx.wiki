@@ -256,4 +256,24 @@ TODO
 
 ## Tuples
 
-TODO
+A tuple is like a fixed-length array except that its elements can be (and usually are) of 
+different types. Returning one is how a function can return multiple values:
+
+```zig
+const php = @import("php/root.zig");
+
+pub fn @"call get_pair"(_: *@This()) @Tuple(&.{ []const u8, i32 }) {
+    return .{ "Hello world", 1234 };
+}
+```
+```php
+<?php
+
+[ $string, $int ] = get_pair();
+var_dump($string);
+var_dump($int);
+```
+```
+string(11) "Hello world"
+int(1234)
+```
