@@ -405,6 +405,10 @@ fox: ????
 poke(): argument #1 ($animal) is incorrect - not Cat, Dog, or Fox
 ```
 
+## Named arguments
+
+[TODO]
+
 ## References
 
 Use a pointer to `Value` if your function needs a by-ref argument:

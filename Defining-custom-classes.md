@@ -115,6 +115,11 @@ pub const @"export Point" = php.Class.Custom(struct {
 });
 ```
 
+## Object initialization
+
+When the struct type given to `Class.Custom()` doesn't have an init function, ZPX will synthesize
+one based on the struct's default values and its setters. 
+
 ## Methods
 
 TODO

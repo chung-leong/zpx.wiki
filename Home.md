@@ -16,7 +16,7 @@
   * [Strings](Receiving-arguments#strings)
   * [Objects and arrays](Receiving-arguments#objects-and-arrays)
   * [Instances of custom classes](Receiving-arguments#instances-of-custom-classes)
-  * [Union types](Receiving-arguments#union-type-arguments)
+  * [Union types](Receiving-arguments#union-type)
   * [Named arguments](Receiving-arguments#named-arguments)
   * [References](Receiving-arguments#references)
   * [Variadic functions](Receiving-arguments#defining-variadic-functions)
