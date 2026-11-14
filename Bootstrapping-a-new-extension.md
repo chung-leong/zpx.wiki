@@ -43,10 +43,10 @@ The project root directory initially contains the following:
 the packaging script and is launched by `package`. 
 
 `build.zig` is the standard Zig build file. You generally do not need to edit it. Edit functions 
-defined in `build.extra.zig` instead when you need to import module or add C include paths.
+defined in `build.extra.zig` instead when you need to import modules or add C include paths.
 
 `composer.json`, in addition to its usual purpose, doubles as the extension's configuration file. 
-It must be present as both `build.zig` and `build.php` reads it. It may contain special entries 
+It must be present as both `build.zig` and `build.php` read it. It may contain special entries 
 for customizing the build menu. Enum types used in the custom menu configuration appear in 
 `composer.zig` (empty initially).
 
@@ -54,9 +54,9 @@ for customizing the build menu. Enum types used in the custom menu configuration
 initially:
 
 ```
-Extension.zig
-main.zig
-main.c
+📄 Extension.zig
+📄 main.zig
+📄 main.c
 📁 include
 📁 php
 ```
@@ -102,3 +102,6 @@ your own include statements in this file (edit `getIncludePaths()` in `build.ext
 an include path).
 
 `php` contains ZPX's source code. You'll generally only import `php/root.zig`. 
+
+---
+[Customizing build menu](Customizing-build-menu)
