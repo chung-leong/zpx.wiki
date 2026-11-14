@@ -19,7 +19,30 @@ pub fn @"call foobar"(_: *@This()) void {
 }
 ```
 
-Three other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, and `@"export ..."`.
+Four other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, `@"use ..."` and 
+`@"export ..."`.
+
+## Namespace
+
+The name given to `@"export ..."` may include a namespace:
+
+```zig
+const php = @import("php/root.zig");
+
+pub fn @"call somewhere\\out\\there\\foobar"(_: *@This()) void {
+    php.print("foobar\n", .{});
+}
+```
+```php
+<?php
+
+use function somewhere\out\there\foobar;
+
+foobar();
+```
+```
+foobar
+```
 
 ## Self pointer
 

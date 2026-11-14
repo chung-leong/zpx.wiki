@@ -37,7 +37,7 @@ deinit
 
 You can also just do it in the extension's `init` and `deinit` functions. 
 
-In multithreaded PHP, `moduleStartup*(` and `moduleShutdown*(` are called once. That is also the case
+In multithreaded PHP, `moduleStartup()` and `moduleShutdown()` are called once. That is also the case
 for `init()` and `deinit()`.
 
 ## Performing tasks at request start and end
@@ -80,8 +80,8 @@ requestShutdown: counter = 1
 deinit: counter = 0
 ```
 
-Note how in the example, `counter` is 0 in `deinit()` despite have been incremented by 
-`requestStartup()`. The `Extension` struct gets reset back to its initial values after each 
-request.
+Note how in the example `counter` is 0 in `deinit()`, despite have been incremented by 
+`requestStartup()`. This is because the `Extension` struct gets reset back to its initial state
+after each request.
 
 In multithreaded PHP, each thread receives a separate copy of the `Extension` struct.
