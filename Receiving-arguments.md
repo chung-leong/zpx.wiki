@@ -407,7 +407,44 @@ poke(): argument #1 ($animal) is incorrect - not Cat, Dog, or Fox
 
 ## Named arguments
 
-[TODO]
+Named arguments that do not match the names of declared arguments are treated as though they're 
+in an associative array given as the last argument, which must be a struct and optional (i.e. it
+must have a default value). This mechanism allows the end user to specify not commonly used 
+options using named arguments:
+
+```zig
+const php = @import("php/root.zig");
+
+pub fn @"call show_options"(_: *@This(), args: struct {
+    name: []const u8,
+    options: struct {
+        param_a: bool = false,
+        param_b: i32 = 0,
+        param_c: enum { good, bad, ugly } = .good,
+    } = .{},
+}) !void {
+    php.print("options = {}\n", .{args.options});
+}
+```
+```php
+<?php
+
+show_options("hello");
+show_options("hello", param_a: true);
+show_options("hello", param_b: 123, param_c: 'ugly' );
+show_options("hello", [ 'param_b' => 123, 'param_c' => 'ugly' ]);
+```
+```
+options = .{ .param_a = false, .param_b = 0, .param_c = .good }
+options = .{ .param_a = true, .param_b = 0, .param_c = .good }
+options = .{ .param_a = false, .param_b = 123, .param_c = .ugly }
+options = .{ .param_a = false, .param_b = 123, .param_c = .ugly }
+```
+
+As you can see, the use of named arguments has the same effect as using an associative array. 
+The code is bit more compact and easier to read.
+
+See section on variadic function if you want to get all unmatched named arguments.
 
 ## References
 
