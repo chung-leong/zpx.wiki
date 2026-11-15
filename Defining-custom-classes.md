@@ -120,6 +120,73 @@ pub const @"export Point" = php.Class.Custom(struct {
 When the struct type given to `Class.Custom()` doesn't have an init function, ZPX will synthesize
 one based on the struct's default values and its setters. 
 
+## Object deinitialization
+
+When the struct type has a `deinit()` function, it'll be called when an object gets 
+garbage-collected:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub fn deinit(_: *@This()) void {
+        php.print("deinit\n", .{});
+    }
+});
+```
+```php
+<?php
+
+$object = new Example();
+$object = null;
+```
+```
+deinit
+```
+
+When `deinit()` isn't implemented, ZPX would try to automatically free all pointer fields:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub fn init(args: struct {
+        text: ?[]const u8,
+    }) !@This() {
+        return if (args.text) |text| .{
+            .text = try php.allocator.dupe(u8, text),
+        } else .{};
+    }
+
+    pub const @"use auto getters" = true;
+
+    text: []const u8 = "Default text",
+});
+```
+```php
+<?php
+
+$object = new Example();
+print_r($object);
+$object = new Example("Hello world");
+print_r($object);
+$object = null;
+```
+```
+Example Object
+(
+    [text] => Default text
+)
+Example Object
+(
+    [text] => Hello world
+)
+```
+
+The default deinit routine is designed to free fields that're set by auto-setters. If a field
+is set to its default value, no attempt would be made to deallocate it. That's the case for 
+the first object in the example above.
+
 ## Methods
 
 TODO
