@@ -187,13 +187,193 @@ The default deinit routine is designed to free fields that're set by auto-setter
 is set to its default value, no attempt would be made to deallocate it. That's the case for 
 the first object in the example above.
 
-## Methods
+## Instance methods
 
-TODO
+Object methods are similiar to regular functions. Instead of `Extension`, the `self` argument 
+points to an instance of the struct type that was given to `Class.Custom`:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Point" = php.Class.Custom(struct {
+    pub fn @"call print"(self: *@This()) void {
+        php.print("x = {d}, y = {d}\n", .{ self.x, self.y });
+    }
+
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    x: f64 = 0,
+    y: f64 = 0,
+});
+```
+```php
+<?php
+
+$point = new Point(123, 456);
+$point->print();
+```
+```
+x = 123, y = 456
+```
+
+Methods receive their arguments through a struct as in the case of top-level functions. Return
+values are likewise automatically converted to the correct PHP type. For instance, if you wish to
+return the same object (you're implementing a "fluent" scheme), you just return the `self` 
+pointer:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Point" = php.Class.Custom(struct {
+    pub fn @"call scale"(self: *@This(), args: struct {
+        factor: f64,
+    }) *@This() {
+        self.x *= args.factor;
+        self.y *= args.factor;
+        return self;
+    }
+
+    pub fn @"call translate"(self: *@This(), args: struct {
+        delta: f64,
+    }) *@This() {
+        self.x += args.delta;
+        self.y += args.delta;
+        return self;
+    }
+
+    pub fn @"call print"(self: *@This()) void {
+        php.print("x = {d}, y = {d}\n", .{ self.x, self.y });
+    }
+
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    x: f64 = 0,
+    y: f64 = 0,
+});
+```
+```php
+<?php
+
+$point = new Point(5, 5);
+$point->scale(2)->translate(2)->print();
+```
+```
+x = 12, y = 12
+```
 
 ## Static methods
 
-TODO
+A static method behaves like an instance methods except its `self` pointer points to a 
+separately defined struct:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Point" = php.Class.Custom(struct {
+    pub fn @"static call create"(static: *Static) @This() {
+        defer {
+            static.next_x += 5;
+            static.next_y += 5;
+        }
+        return .{ .x = static.next_x, .y = static.next_y };
+    }
+
+    const Static = struct {
+        next_x: f64 = 10,
+        next_y: f64 = 10,
+    };
+
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    x: f64 = 0,
+    y: f64 = 0,
+});
+```
+```php
+<?php
+
+print_r(Point::create());
+print_r(Point::create());
+print_r(Point::create());
+```
+```
+Point Object
+(
+    [x] => 10
+    [y] => 10
+)
+Point Object
+(
+    [x] => 15
+    [y] => 15
+)
+Point Object
+(
+    [x] => 20
+    [y] => 20
+)
+```
+
+The static struct is a singleton. You can access it in an instance method with the help of 
+`Singleton(T).get()`. If the struct implements `init()` and `deinit()`, they're invoked at 
+request startup and shutdown respectively:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Pet" = php.Class.Custom(struct {
+    pub fn init(args: struct {
+        name: []const u8,
+    }) !@This() {
+        return .{ .name = try php.allocator.dupe(u8, args.name) };
+    }
+
+    pub fn deinit(self: *@This()) void {
+        php.allocator.free(self.name);
+    }
+
+    pub fn @"call say"(self: *@This(), args: struct {
+        text: []const u8,
+    }) void {
+        const static = php.Singleton(Static).get();
+        php.print("{s} the {s}: {s}\n", .{ self.name, static.species, args.text });
+    }
+
+    pub fn @"static call setSpecies"(static: *Static, args: struct {
+        label: []const u8,
+    }) !void {
+        php.allocator.free(static.species);
+        static.species = try php.allocator.dupe(u8, args.label);
+    }
+
+    const Static = struct {
+        species: []const u8,
+
+        pub fn init() !@This() {
+            return .{ .species = try php.allocator.dupe(u8, "unknown") };
+        }
+
+        pub fn deinit(self: *@This()) void {
+            php.allocator.free(self.species);
+        }
+    };
+
+    name: []const u8,
+});
+```
+```php
+<?php
+
+Pet::setSpecies("cat");
+$molly = new Pet("Molly");
+$molly->say("meow meow");
+```
+```
+Molly the cat: meow meow
+```
 
 ---
 [Class constants](Defining-constants#class-constants) |
