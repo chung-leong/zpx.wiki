@@ -117,8 +117,117 @@ pub const @"export Point" = php.Class.Custom(struct {
 
 ## Object initialization
 
-When the struct type given to `Class.Custom()` doesn't have an init function, ZPX will synthesize
-one based on the struct's default values and its setters. 
+If the struct implements `init()`, the function will be called when an object is created: 
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub fn init(args: struct {
+        number1: i32,
+        number2: i32,
+    }) @This() {
+        php.print("init\n", .{});
+        return .{ .number1 = args.number1, .number2 = args.number2 };
+    }
+
+    number1: i32,
+    number2: i32,
+});
+```
+```php
+<?php
+
+$object = new Example(123, 456);
+```
+```
+init
+```
+
+Like top-level function meants for PHP, `init()` is expected to accept a single struct. This 
+struct would contain arguments given to the constructor. It can be omitted if the constructor
+does not have arguments.
+
+You may choose to implement the in-place variant `initSelf()` instead, if for some reason you need
+a pointer to the object being created:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub fn initSelf(self: *@This(), args: struct {
+        number1: i32,
+        number2: i32,
+    }) !void {
+        php.print("initSelf\n", .{});
+        self.* = .{ .number1 = args.number1, .number2 = args.number2 };
+    }
+
+    number1: i32,
+    number2: i32,
+});
+```
+```php
+<?php
+
+$object = new Example(123, 456);
+```
+```
+initSelf
+```
+
+If you do not provide an init function, ZPX would synthesize one based the struct's setters:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    number1: i32 = 0,
+    number2: i32 = 0,
+});
+```
+```php
+<?php
+
+$object = new Example(123, 456);
+print_r($object);
+```
+```
+Example Object
+(
+    [number1] => 123
+    [number2] => 456
+)
+```
+
+The constructor arguments have the same order of as the setters. When auto setters are used, this 
+is the same order as the fields.
+
+Automatic initialization is only possible when all fields have default values. Otherwise a call 
+to the constructor would fail with a `not permitted` error:
+
+```zig
+const php = @import("php/root.zig");
+
+pub const @"export Example" = php.Class.Custom(struct {
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    number1: i32 = 0,
+    number2: i32, // <- no default value
+});
+```
+```php
+<?php
+
+$object = new Example(123, 456);
+```
+```
+Uncaught Exception: not permitted in /home/rwiggum/zpx/test/object-init-test.php:3
+```
 
 ## Object deinitialization
 
