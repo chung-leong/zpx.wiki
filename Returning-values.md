@@ -1,6 +1,5 @@
-
-
-The following types cannot be returned.
+ZPX will automatically convert the return values of your functions to the right PHP types
+provided there's a reasonable way to do it. The following types cannot be returned:
 
 * Many and C pointers
 * Integer types larger than 64-bit
@@ -252,7 +251,169 @@ panic: Struct has not been exported as a custom class and cannot be automaticall
 
 ## Instances of custom classes
 
-TODO
+When a struct type is exported as a custom class, you can create new instances of it simply by 
+returning the struct:
+
+```zig
+const php = @import("php/root.zig");
+
+const Example = struct {
+    opaque_ptr: *anyopaque,
+};
+pub const @"export Example" = php.Class.Custom(Example);
+
+pub fn @"call create"(_: *@This()) !Example {
+    return .{ .opaque_ptr = @ptrFromInt(0xDEADBEEF) };
+}
+
+pub fn @"call receive"(_: *@This(), args: struct {
+    object: *Example,
+}) void {
+    php.print("opaque_ptr = 0x{X}\n", .{
+        @intFromPtr(args.object.opaque_ptr),
+    });
+}
+```
+```php
+<?php
+
+$object = create();
+receive($object);
+```
+```
+opaque_ptr = 0xDEADBEEF
+```
+
+You can return an array of custom objects with the help of an allocator:
+
+```zig
+const std = @import("std");
+
+const php = @import("php/root.zig");
+
+const Point = struct {
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    x: f64,
+    y: f64,
+};
+
+pub const @"export Point" = php.Class.Custom(Point);
+
+pub fn @"call create_multiple"(_: *@This(), allocator: std.mem.Allocator, args: struct {
+    count: usize,
+}) ![]Point {
+    const list = try allocator.alloc(Point, args.count);
+    for (list, 0..) |*ptr, i| ptr.* = .{
+        .x = @floatFromInt(i),
+        .y = @floatFromInt(i),
+    };
+    return list;
+}
+```
+```php
+<?php
+
+print_r(create_multiple(5));
+```
+```
+Array
+(
+    [0] => Point Object
+        (
+            [x] => 0
+            [y] => 0
+        )
+
+    [1] => Point Object
+        (
+            [x] => 1
+            [y] => 1
+        )
+
+    [2] => Point Object
+        (
+            [x] => 2
+            [y] => 2
+        )
+
+    [3] => Point Object
+        (
+            [x] => 3
+            [y] => 3
+        )
+
+    [4] => Point Object
+        (
+            [x] => 4
+            [y] => 4
+        )
+
+)
+```
+
+In situations wheere the custom object exists already, you should return a pointer to the struct:
+
+```zig
+const std = @import("std");
+
+const php = @import("php/root.zig");
+
+const Point = struct {
+    pub const @"use auto getters" = true;
+    pub const @"use auto setters" = true;
+
+    x: f64,
+    y: f64,
+};
+
+pub const @"export Point" = php.Class.Custom(Point);
+
+pub fn @"call create_multiple"(_: *@This(), allocator: std.mem.Allocator, args: struct {
+    count: usize,
+}) ![]Point {
+    const list = try allocator.alloc(Point, args.count);
+    for (list, 0..) |*ptr, i| ptr.* = .{
+        .x = @floatFromInt(i),
+        .y = @floatFromInt(i),
+    };
+    return list;
+}
+
+pub fn @"call get_first"(_: *@This(), args: struct {
+    list: []*Point,
+}) ?*Point {
+    if (args.list.len == 0) return null;
+    return args.list[0];
+}
+
+pub fn @"call get_last"(_: *@This(), args: struct {
+    list: []*Point,
+}) ?*Point {
+    if (args.list.len == 0) return null;
+    return args.list[args.list.len - 1];
+}
+```
+```php
+<?php
+
+$list = create_multiple(5);
+print_r(get_first($list));
+print_r(get_last($list));
+```
+```
+Point Object
+(
+    [x] => 0
+    [y] => 0
+)
+Point Object
+(
+    [x] => 4
+    [y] => 4
+)
+```
 
 ## Tuples
 
