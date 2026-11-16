@@ -37,7 +37,7 @@
   * [Static methods](Defining-custom-classes#static-methods)
   * [Exporting classes and enums from within a class](Exporting-classes-and-enums-from-within-a-class)
 * [Defining enumerations](Defining-enumerations)
-* [Defining extension ini entries](Defining-extension-ini-entries)
+* [Defining ini entries](Defining-ini-entries)
 * [Reporting errors](Reporting-errors)
 * [Performing tasks at startup and shutdown](Performing-tasks-at-startup-and-shutdown)
 * [Compiling extension](Compiling-extension)
