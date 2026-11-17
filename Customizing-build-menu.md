@@ -65,7 +65,7 @@ The menu shown above is rendered from the following `composer.json`:
 }
 ```
 
-These custom fields are available at comptime in `@import("config")`. Typically, the namespace 
+These custom fields are available at comptime in `@import("config")`. Typically, this namespace 
 would only contain the extension name and version.
 
 When `choices` is present, the end-user will be presented with a list of possible choices.

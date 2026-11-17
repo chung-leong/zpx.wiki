@@ -49,8 +49,8 @@ string = Hello world
 
 `IniEntry.getter()` and `IniEntry.setter()` are helper functions that generate basic getters and 
 setters. Setters created by the latter do not perform any validation. They also do not replicate 
-strings, unlike setters created by `Object.setter()`, since PHP hangs onto settings it received 
-through `ini_set()`.
+strings, unlike setters created by `Object.setter()`. There's no need as PHP hangs onto settings 
+it received through `ini_set()`.
 
 Ini entries appear automatically in the phpinfo page:
 
@@ -59,7 +59,8 @@ Ini entries appear automatically in the phpinfo page:
 ## Automatic getters and setters
 
 If all fields in `Extension` are meant to be used as ini settings, you can ask ZPX to generate
-them automatically using the `@"user auto getters"` and `@"user auto setters"` declarations:
+getters and setters automatically using the `@"user auto getters"` and `@"user auto setters"` 
+declarations:
 
 ```zig
 const php = @import("php/root.zig");
@@ -128,7 +129,7 @@ PHP Warning:  too long in /home/cleong/zpx/test/wiki/ini-verify/test.php on line
 
 ## Enum and packed struct
 
-You may use enums and packed structs as settings:
+You may use enums and packed structs as extension settings:
 
 ```zig
 const php = @import("php/root.zig");
