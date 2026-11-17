@@ -244,12 +244,96 @@ pub fn @"call zig\\zstd\\compress"(_: *@This(), allocator: std.mem.Allocator, ar
 }
 ```
 
-We don't know what compression strategies are available. Let us throw a random name in there and 
-see what happens:
+We have added an struct to the argument list. It has a default value so the user isn't required
+to provide any of the parameters. 
+
+`Strategy` is an enum. We want to make it available in PHP so the user can obtain a list 
+programmatically:
+
+```zig
+pub const @"export zstd\\Strategy" = php.Enum.Custom(zstd.Strategy);
+```
+
+A call to `Strategy::cases()` produces the following:
+
+```
+Array
+(
+    [0] => zstd\Strategy Enum:int
+        (
+            [name] => fast
+            [value] => 1
+        )
+
+    [1] => zstd\Strategy Enum:int
+        (
+            [name] => dfast
+            [value] => 2
+        )
+
+    [2] => zstd\Strategy Enum:int
+        (
+            [name] => greedy
+            [value] => 3
+        )
+
+    [3] => zstd\Strategy Enum:int
+        (
+            [name] => lazy
+            [value] => 4
+        )
+
+    [4] => zstd\Strategy Enum:int
+        (
+            [name] => lazy2
+            [value] => 5
+        )
+
+    [5] => zstd\Strategy Enum:int
+        (
+            [name] => btlazy2
+            [value] => 6
+        )
+
+    [6] => zstd\Strategy Enum:int
+        (
+            [name] => btopt
+            [value] => 7
+        )
+
+    [7] => zstd\Strategy Enum:int
+        (
+            [name] => btultra
+            [value] => 8
+        )
+
+    [8] => zstd\Strategy Enum:int
+        (
+            [name] => btultra2
+            [value] => 9
+        )
+)
+```
+
+Since `options` is the last argument, we can use named arguments to specify its fields:
 
 ```php
-$compressed = compress($data, strategy: 'worst');
+<?
+
+use zstd\Strategy;
+use function zstd\compress;
+
+$compressed = compress($data, strategy: Strategy::btultra);
 ```
-```
-PHP Fatal error:  Uncaught Exception: zig\zstd\compress(): argument #2 ($options) is incorrect - unable to obtain value for field 'strategy' - 'worst' is not a recognized enum member, which has to be 'fast', 'dfast', 'greedy', 'lazy', 'lazy2', 'btlazy2', 'btopt', 'btultra', or 'btultra2' in /home/rwiggum/Desktop/zig-zstd/test.php:8
-```
+
+## Conclusion
+
+Well, that's it! I hope you managed to follow the code with no problem. There really wasn't a 
+whole lot of code. Zstd.zig is doing all the heavy lifting while ZPX provides most of the 
+plumbing. Thanks to the framework, the process of creating a PHP extension is nearly 
+"plug and play".
+
+Gone are the days of having to wait for someone else to write an extension. Now you can do it 
+yourself. You don't need to a Zig expert. Just ask your favorite AI what's the best solution 
+for a given problem then tell it to generate a usage example. Within a few hours you'll have 
+a working extension--and an impressive item on your resume.
