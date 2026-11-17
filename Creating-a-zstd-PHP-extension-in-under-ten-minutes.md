@@ -1,10 +1,10 @@
-In this exercise we're going to build a PHP extension that adds two functions allowing you to 
-compress and decompress data using the [zstd algorithm](https://en.wikipedia.org/wiki/Zstd). 
-The process should takes less than ten minute. Let's get started!
+In this exercise we're going to build a PHP extension that lets you compress and decompress data
+using the [zstd algorithm](https://en.wikipedia.org/wiki/Zstd). The process should takes less 
+than ten minute. Let's get started!
 
 ## Installing the Zig compiler
 
-The easy way is with the [Zig Version Manager](https://www.zvm.app/). Simply run the install 
+The easy way is using the [Zig Version Manager](https://www.zvm.app/). Simply run the install 
 script in a terminal:
 
 **Linux & macOS:**
@@ -44,19 +44,7 @@ download the zip file `zpx-0.17.1`. Extract the directory stored inside and rena
 📁 vendor
 ```
 
-## Installing zstd.zig
-
-We're goging to use [zstd.zig](https://github.com/muhammad-fiaz/zstd.zig/tree/0.0.5), a Zig
-module by Muhammad Fiaz. Run the following command at the root of `zig-zstd`:
-
-```sh
-zig fetch --save https://github.com/muhammad-fiaz/zstd.zig/archive/refs/tags/0.0.5.zip
-```
-
-The URL was obtained by switching to the `0.0.5` tag in the GitHub page and copying the 
-"Download ZIP" link in the green **Code** button.
-
-Now open `composer.json` and change the name of the extension to `zig-zstd`:
+Open `composer.json` and change the name of the extension to `zig-zstd`:
 
 ```json
 {
@@ -65,6 +53,19 @@ Now open `composer.json` and change the name of the extension to `zig-zstd`:
     "version": "0.17.0"
 }
 ```
+
+## Installing zstd.zig
+
+For the extension's main functionalities we're going to rely on 
+[zstd.zig](https://github.com/muhammad-fiaz/zstd.zig/tree/0.0.5), a module by Muhammad Fiaz. Run 
+the following command at the root of `zig-zstd`:
+
+```sh
+zig fetch --save https://github.com/muhammad-fiaz/zstd.zig/archive/refs/tags/0.0.5.zip
+```
+
+The URL was obtained by switching to the `0.0.5` tag in the GitHub page and copying the 
+"Download ZIP" link in the green **Code** button.
 
 Then open `build.extra.zig` and add the newly installed module to the list of imports:
 
@@ -173,7 +174,7 @@ Stack trace:
   thrown in /home/rwiggum/Desktop/zig-zstd/test.php on line 13
 ```
 
-We get an exception as we should. Let us now check it using a web browser. First, create `info.php`:
+We got an exception as expected. Let us now check it using a web browser. First, create `info.php`:
 
 ```php
 <?php
@@ -196,7 +197,7 @@ The info page should look fine in the browser.
 
 ## Building for other platforms
 
-Run `./build menu` to activate the build menu. Open the "Operation System" submenu and check all
+Run `./build menu` to activate the build menu. Open the "Operation System" sub-menu and check all
 the checkboxes:
 
 ![menu > OS](img/build-menu-os.png)
@@ -221,7 +222,7 @@ Now your extension is ready to be shared.
 ## Providing options
 
 So far we have gone with the simplest solution. We're only using zstd.zig's "One-shot" functions. 
-We know from its GitHub page that the module provides 
+We know from the project's GitHub page that the module provides 
 [advanced options](https://github.com/muhammad-fiaz/zstd.zig/tree/0.0.5#advanced-options). Let us
 allow our users to use some of these when compressing data.
 
@@ -244,17 +245,17 @@ pub fn @"call zig\\zstd\\compress"(_: *@This(), allocator: std.mem.Allocator, ar
 }
 ```
 
-We have added an struct to the argument list. It has a default value so the user isn't required
+We have added a struct to the argument list. It has a default value so users aren't required
 to provide any of the parameters. 
 
 `Strategy` is an enum. We want to make it available in PHP so the user can obtain a list 
 programmatically:
 
 ```zig
-pub const @"export zstd\\Strategy" = php.Enum.Custom(zstd.Strategy);
+pub const @"export zig\\zstd\\Strategy" = php.Enum.Custom(zstd.Strategy);
 ```
 
-A call to `Strategy::cases()` produces the following:
+A call to `Strategy::cases()` yields the following:
 
 ```
 Array
@@ -315,13 +316,13 @@ Array
 )
 ```
 
-Since `options` is the last argument, we can use named arguments to specify its fields:
+Since `options` is the last argument, we can use named arguments to set its fields:
 
 ```php
 <?
 
-use zstd\Strategy;
-use function zstd\compress;
+use zig\zstd\Strategy;
+use function zig\zstd\compress;
 
 $compressed = compress($data, strategy: Strategy::btultra);
 ```
@@ -330,10 +331,10 @@ $compressed = compress($data, strategy: Strategy::btultra);
 
 Well, that's it! I hope you managed to follow the code with no problem. There really wasn't a 
 whole lot of code. Zstd.zig is doing all the heavy lifting while ZPX provides most of the 
-plumbing. Thanks to the framework, the process of creating a PHP extension is nearly 
-"plug and play".
+plumbing. Thanks to the framework, the process of creating a PHP extension is nearly "plug and 
+play".
 
-Gone are the days of having to wait for someone else to write an extension. Now you can do it 
-yourself. You don't need to a Zig expert. Just ask your favorite AI what's the best solution 
+So gone are the days of waiting for someone else to write an extension. Now you can do it 
+yourself. You don't have to a Zig expert. Just ask your favorite AI what's the best solution 
 for a given problem then tell it to generate a usage example. Within a few hours you'll have 
-a working extension--and an impressive item on your resume.
+a working extension--and an impressive new item on your resume.
