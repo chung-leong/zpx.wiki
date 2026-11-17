@@ -103,8 +103,8 @@ can be attached at a later time:
 
 ![data arrangement](img/allocation-for-object.png)
 
-You usually have no need to explicitly specify these allocators since your function handlers will
-receive them automatically at appropriate situations:
+You usually have no need to directly use these allocators as your function handlers will receive 
+them automatically at appropriate situations:
 
 ```zig
 const std = @import("std");
@@ -142,9 +142,10 @@ Hello, Joe!
 address of string contents = 0x7577d9a82068
 ```
 
-In the example, the function's return value indicated to ZPX that a string would be returned. ZPX
-therefore elected to pass `String.allocator` instead of the regular one. Thanks to the extra bytes
-in front of the characters it was able to create a new string without allocating new memory.
+In the example above, the function's return value indicated that a string would be returned. 
+ZPX has therefore elected to pass `String.allocator` instead of the regular one. Thanks to the 
+extra bytes in front of the characters it was able to create a new string without allocating new
+memory.
 
 `String.fromOwnSlice()` and `Object.fromCustom()` are the functions responsible for turning 
 pre-allocated memory into actual strings and objects. When these are already created, calls to
