@@ -49,8 +49,8 @@ Open `composer.json` and change the name of the extension to `gemini`:
 }
 ```
 
-Copy Gemini's code from and save it as `gemini.zig` in the sub-directory `src`. Then open 
-`Extension.zig` and replace the boiler-plate code with the following:
+Copy Gemini's code and save it as `gemini.zig` in the sub-directory `src`. Then open 
+`src/Extension.zig` and replace the boilerplate code with the following:
 
 ```zig
 const std = @import("std");
@@ -75,7 +75,7 @@ usage.
 ![build menu](img/build-menu-optimize-fast.png)
 
 Go back to the main menu and select "Build". After a while you should see the path to the newly 
-created dynamic library:
+created dynamic-linked library:
 
 
 ```
@@ -114,9 +114,9 @@ life scenario, the difference should be bigger.
 
 ## A more challenging task
 
-Suppose our applicable needs to search and replace occurences of the a set of sub-strings with the
-corresponding strings from another set. Suppose we want to put `**` before and after the names of
-US states. In PHP, we would do this:
+Suppose our applicable needs to search for a certain set of sub-strings and replace them with the
+corresponding strings from another set. To be more specific, suppose we want to put `**` before 
+and after the names of US states. In PHP, we would do this:
 
 ```php
 <?php
@@ -184,7 +184,7 @@ echo strtr($text, $replacements);
 
 Can we do this faster with the help of native code? The best known algorithm for searching through
 text is the Boyer-Moore algorithm. That's for finding one sub-string. Is there a multi-string 
-version? I asked Gemini and received the Wu-Manber algorithm as the answer. 
+version? I asked Gemini and got the Wu-Manber algorithm as the answer. 
 
 So here's the prompt that I gave to Gemini:
 
@@ -192,7 +192,7 @@ So here's the prompt that I gave to Gemini:
 > struct whose field names are the search strings and the values are the replacements. I'm
 > using Zig 0.17.1.
 
-Gemini initial effort looks right, but on closer inspection I noticed that it's performing 
+Gemini's initial effort looks right, but on closer inspection I noticed that it's performing 
 construction of the advancement table at runtime even through the search strings are comptime 
 known. So I issued a second prompt:
 
@@ -445,7 +445,7 @@ about 30-40% quicker.
 ## Conclusion
 
 I hope you find this exercise interesting. Personally, I'm not a huge fan of vibe coding. Over
-reliance on agentic coding could easily lead to unmaintainable codebases. When used in limited 
+reliance on agentic coding could easily lead to unmaintainable codebases. When used in a limited 
 fashion and in a manner where an AI's abilities compliment a human programmer's skills and 
-experience, it can bring major benefits. PHP programmers generally work at a higher level. Having
-a partner who can program at a lower level makes perfect sense.
+experience, I think it can yield major benefits. PHP programmers generally work at a higher level. 
+Having a partner who can program at a lower level makes perfect sense.
