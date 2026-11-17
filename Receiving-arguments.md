@@ -1,6 +1,6 @@
-Arguments from are transferred from PHP inside a container struct. It's typically the second 
+Arguments are transported from PHP inside a container struct. This struct is typically the second
 argument of the handler function. The use of a struct allows argument names to be captured at 
-comptime. PHP can then use this information to enable argument passing by name:
+comptime. This information can then be used by PHP to enable argument passing by name:
 
 ```zig
 const php = @import("php/root.zig");
@@ -49,7 +49,7 @@ foo(1, 2);
 x = 1, y = 2, z = 3333
 ```
 
-Optional arguments can come before required ones provided that their types are distinct:
+Optional arguments can come before required ones provided that they're of distinct types:
 
 ```zig
 const php = @import("php/root.zig");
@@ -78,8 +78,8 @@ boolean = true, number1 = 123, number2 = 456
 ## Strings
 
 Zig does not have a dedicated string type. Strings are typically represented by `[]const u8` or
-`[:0]const u8`, a read-only slice pointer to 8-bit unsigned intergers with or without a null 
-terminator:
+`[:0]const u8`, a read-only slice pointer to 8-bit unsigned intergers--with or without a null 
+terminator (called "sentinel" in Zig lingo):
 
 ```zig
 const php = @import("php/root.zig");
@@ -139,7 +139,7 @@ hello("world");
 Hello, world!
 ```
 
-You can get the string object from a `[]const u8` using `String.fromOwnSlice()`:
+The string object can be retrieved from a `[]const u8` using `String.fromOwnSlice()`:
 
 ```zig
 const php = @import("php/root.zig");
@@ -162,8 +162,8 @@ pub fn @"call hello"(_: *@This(), args: struct {
 hello("world");
 ```
 
-You can only do this when you know the slice pointer always comes from an actual PHP string. That 
-means you cannot give the argument a default value.
+You can only do this when you know the slice pointer always comes from an actual PHP string. In
+practice, that means you cannot give the argument a default value.
 
 ## Objects and arrays
 
@@ -274,7 +274,7 @@ Age: 26
 
 ## Instances of custom classes
 
-To receive data stored inside a custom object, use a pointer to the struct that was given to 
+To receive data stored inside a custom object, use a pointer to the struct type that was given to 
 `Class.Custom()`:
 
 ```zig
@@ -407,10 +407,10 @@ poke(): argument #1 ($animal) is incorrect - not Cat, Dog, or Fox
 
 ## Named arguments
 
-Named arguments that do not match the names of declared arguments are treated as though they're 
-in an associative array given as the last argument, which must be a struct and optional (i.e. it
-must have a default value). This mechanism allows the end user to specify not commonly used 
-options using named arguments:
+Named arguments that do not match the name of any declared argument are treated as though they're 
+an associative array given as the last argument. This argument must be a struct and it must be 
+optional (i.e. it must have a default value). This mechanism allows the end user to specify options 
+that aren't commonly used with the help of named arguments:
 
 ```zig
 const php = @import("php/root.zig");
@@ -442,7 +442,7 @@ options = .{ .param_a = false, .param_b = 123, .param_c = .ugly }
 ```
 
 As you can see, the use of named arguments has the same effect as using an associative array. 
-The code is bit more compact and easier to read.
+Thanks to it the code is bit more compact and easier to read.
 
 See section on variadic function if you want to get all unmatched named arguments.
 
@@ -474,7 +474,7 @@ Hello world
 
 ## Defining variadic functions
 
-If you want to define a function that accepts any number of arguments, you have to add the special
+If you wish to define a function accepting any number of arguments, you need to add the special
 `@"..."` field to the argument struct:
 
 ```zig
@@ -503,7 +503,7 @@ arg0 = 1234
 .object
 ```
 
-Add the `@"???"` field to the argument struct if you wish to get named arguments as well:
+Add `@"???"` to the argument struct if you wish to get named arguments as well:
 
 ```zig
 const php = @import("php/root.zig");
@@ -534,3 +534,6 @@ arg0 = 4567
 cow = .string
 chicken = .integer
 ```
+
+---
+[Returning values](Returning-values)

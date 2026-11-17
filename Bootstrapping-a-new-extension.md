@@ -11,11 +11,11 @@ version number of the extension.
 }
 ```
 
-The name will appear as part of the dynamically linked library's file. The name in the example
-leads to a file named `php_hello.so` (`.dll` on Windows, `.dylib` on MacOS). If there're dashes
-in the name, they're replaced with underscores.
+The extension name will appear as part of the dynamically linked library's filename. In the 
+example, the name leads to the creation of `php_hello.so` on Linux (`.dll` on Windows, `.dylib`
+on macOS). When there're dashes in the name, they're replaced with underscores.
 
-The name is also used as the prefix for the extension's settings in php.ini. As such, the name 
+This name is also used as the prefix for the extension's settings in php.ini. As such, the name 
 shows up in the phpinfo page.
 
 The company name and description are ignored.
@@ -39,11 +39,12 @@ The project root directory initially contains the following:
 📁 vendor
 ```
 
-`build.php` is the build script and `build` is a shell script that launches it. `package.php` is 
+`build.php` is the build script while `build` is a bash script that launches it. `package.php` is
 the packaging script and is launched by `package`. 
 
-`build.zig` is the standard Zig build file. You generally do not need to edit it. Edit functions 
-defined in `build.extra.zig` instead when you need to import modules or add C include paths.
+`build.zig` is the standard Zig build file. It's used by the compiler. You generally do not need 
+to edit it. Edit functions defined in `build.extra.zig` instead when you need to import 
+third-party modules or add C include paths.
 
 `composer.json`, in addition to its usual purpose, doubles as the extension's configuration file. 
 It must be present as both `build.zig` and `build.php` read it. It may contain special entries 
@@ -61,9 +62,9 @@ initially:
 📁 php
 ```
 
-`Extension.zig` is the file that you need to modify when creating your extension. It holds
-function and export declarations. The filename is capitalized per Zig convention as the file 
-itself defines a struct type.
+`Extension.zig` is the file you need to modify when creating your extension. It contains
+function handlers and export declarations. The filename is capitalized per Zig convention since 
+the file itself defines a struct type.
 
 `main.zig` is the extension's root file, its "entry point" so to speak. It's where the custom 
 module is declared:
@@ -93,15 +94,17 @@ pub fn DllMain(
 
 You generally don't need to edit this file.
 
-`main.c` contains workaround code that must be compiled as C. You may choose to put your C 
-own functions here.
+`main.c` contains workaround code that must be compiled as C. You may choose to put your own C
+functions here.
 
 `include` is where C header files are stored. It contains a single file initially--`c.h`. This
-file gets translated by translate-c with the result available as `@import("c")`. You may add 
+file gets translated by translate-c. The result will be available as `@import("c")`. You may add
 your own include statements in this file (edit `getIncludePaths()` in `build.extra.zig` to add
 an include path).
 
 `php` contains ZPX's source code. You'll generally only import `php/root.zig`. 
 
 ---
+[Defining functions](Defining-functions) |
+[Defining custom classes](Defining-custom-classes) |
 [Customizing build menu](Customizing-build-menu)

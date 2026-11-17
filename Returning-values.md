@@ -1,15 +1,15 @@
-ZPX will automatically convert the return values of your functions to the right PHP types
-provided there's a reasonable way to do it. The following types cannot be returned:
+ZPX will automatically convert your functions' return values to the right PHP types. That is, 
+provided there's a reasonable way to do so. The following types cannot be returned:
 
 * Many and C pointers
 * Integer types larger than 64-bit
-* "One" pointers pointing to 
-* Union
-* Error set
+* "One" pointers pointing to non-struct
+* Unions
+* Error sets
 
 ## Strings
 
-You can return a static string just like you would a integer or a bool:
+You can return a static string just like you would an integer or a bool:
 
 ```zig
 const php = @import("php/root.zig");
@@ -54,7 +54,7 @@ php/Allocator.zig(26) :  Freeing 0x00007155534630c0 (11 bytes), script=/home/rwi
 === Total 1 memory leaks detected ===
 ```
 
-After creating the string from the `[]const u8` it received, ZPX was unaware that the memory needs
+After creating the string from the `[]const u8` it received, ZPX was unaware that this memory has
 to be disposed of. So we end up with a leak.
 
 To correctly return allocated memory, you function handler needs to ask for an allocator:
@@ -72,7 +72,8 @@ pub fn @"call get_string"(_: *@This(), allocator: std.mem.Allocator, args: struc
 ```
 
 The presence of the allocator in the argument list establishes who owns the allocated memory. 
-Since it has come from an allocator provided by the caller, it belongs to the caller.
+Since it has come from an allocator provided by the caller, the memory belongs to the caller.
+It's the caller's responsible to free it.
 
 ## Array
 
@@ -137,7 +138,7 @@ Array
 
 ZPX deals with a struct in one of two ways. It'll first try to put the struct inside a custom 
 object. If that's not possible because the class is unavailable, that is, `Class.Custom(T)` has 
-not been exported, then ZPX will try to convert the struct to a `stdclass` object. The following
+not been exported, ZPX will try to convert the struct to a `stdclass` object. The following
 example shows the latter mechanism:
 
 ```zig
@@ -223,8 +224,8 @@ Array
 )
 ```
 
-For this to work, all fields of the struct must be convertible to PHP values. Otherwise a panic 
-would occur at runtime as in the following example:
+For this to work, all fields of the struct must be translatable to native PHP values. A panic 
+would occur at runtime otherwise as in the following example:
 
 ```zig
 const std = @import("std");
@@ -252,7 +253,7 @@ panic: Struct has not been exported as a custom class and cannot be automaticall
 ## Instances of custom classes
 
 When a struct type is exported as a custom class, you can create new instances of it simply by 
-returning the struct:
+returning the said struct:
 
 ```zig
 const php = @import("php/root.zig");
@@ -353,7 +354,7 @@ Array
 )
 ```
 
-In situations wheere the custom object exists already, you should return a pointer to the struct:
+In situations where the custom object exists already, you should return a pointer to the struct:
 
 ```zig
 const std = @import("std");
@@ -438,3 +439,7 @@ var_dump($int);
 string(11) "Hello world"
 int(1234)
 ```
+
+---
+[Defining custom classes](Defining-custom-classes) |
+[Defining enumerations](Defining-enumerations)

@@ -1,5 +1,5 @@
-The easy way to install the Zig compile is with help of zvm, the 
-[Zig Version Manager](https://www.zvm.app/). Simply run its install script in a terminal:
+The easiest way to install the Zig compiler is using zvm, the 
+[Zig Version Manager](https://www.zvm.app/). Simply run its install script in a terminal window:
 
 **Linux & macOS:**
 ```sh
@@ -20,3 +20,6 @@ zvm install 0.17.1
 ```
 
 Run `zvm -h` to learn more.
+
+```
+[Bootstrapping a new extension](Bootstrapping-a-new-extension)

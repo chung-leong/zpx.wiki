@@ -1,7 +1,9 @@
-Top-level functions are declared in `Extension.zig`. Functions must be public and their name must 
-begin with "call ". You have to use the `@"..."` escape sequence to place a space inside an 
-identifier. The special syntax makes it clear which functions should be made available to PHP code 
-and which aren't. In the following example, only `foobar()` can be used in PHP:
+Top-level functions are declared in `Extension.zig`. Functions must be public and their names must 
+begin with "call ". To place a space inside an identifier you have to use the `@"..."` escape 
+sequence. This special syntax makes it clear which functions should be made available to PHP code
+and which aren't. 
+
+In the following example, only `foobar()` can be used in PHP:
 
 ```zig
 const php = @import("php/root.zig");
@@ -19,8 +21,8 @@ pub fn @"call foobar"(_: *@This()) void {
 }
 ```
 
-Four other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, `@"use ..."` and 
-`@"export ..."`.
+Four other special prefixes are used by ZPX: `@"get ..."`, `@"set ..."`, `@"export ..."` and 
+`@"use ..."`.
 
 ## Namespace
 
@@ -46,8 +48,8 @@ foobar
 
 ## Self pointer
 
-Functions meant for PHP must have `self` as its first argument even if it goes unused.
-This pointer points to an instance of `Extension`, holding the extension's settings:
+Functions meant for PHP must have `self` as their first argument even if the variable goes unused.
+The pointer points to an instance of `Extension`, which holds the extension's settings:
 
 ```zig
 const php = @import("php/root.zig");
@@ -70,14 +72,12 @@ greeting: []const u8 = "Hello",
 
 ini_set("function_self.greeting", "Cześć");
 greet("Agnieszko");
-
-?>
 ```
 ```
 Cześć, Agnieszko!
 ```
 
-On the other hand, the argument struct can be omitted if the function does not accept arguments.
+The argument struct, on the other hand, can be omitted if the function does not accept arguments.
 
 ---
 [Receiving arguments](Receiving-arguments) |
