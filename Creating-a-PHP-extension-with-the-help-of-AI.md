@@ -444,8 +444,8 @@ about 30-40% quicker.
 
 ## Conclusion
 
-I hope you find this exercise interesting. Personally, I'm not a huge fan of vibe-coding. Over
-reliance on agentic coding could lead to totally unmaintainable codebases, in my opinion. When
-used in small doses and in a manner where an AI's abilities compliment the human's programmer's
-skills and experience, it can bring major benefits. PHP programmers generally work at a higher
-level. Having a "partner" who can program at a low level makes perfect sense.
+I hope you find this exercise interesting. Personally, I'm not a huge fan of vibe coding. Over
+reliance on agentic coding could easily lead to unmaintainable codebases. When used in limited 
+fashion and in a manner where an AI's abilities compliment a human programmer's skills and 
+experience, it can bring major benefits. PHP programmers generally work at a higher level. Having
+a partner who can program at a lower level makes perfect sense.

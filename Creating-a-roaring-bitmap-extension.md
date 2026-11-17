@@ -551,7 +551,7 @@ don't match for consistency sake.
 
 ## Conclusion
 
-I hope you managed to follow the code without problems. If you have any question, feel free to 
+I hope you managed to follow the code without problem. If you have any question, feel free to 
 ask me in the [discussion](https://github.com/chung-leong/zpx/discussions) section. With 
 the help of Zig, creating a PHP extension is fairly easy. The possibilities it opens up are 
 endless. This is well worth looking into.
