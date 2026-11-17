@@ -98,13 +98,13 @@ Error: error.OutOfMemory
 ## Specialized allocators
 
 `String.allocator` and `Object.allocator` are specialized allocators that acquire additional 
-memory on top of the required amount. This is done so that internal fields used by the Zend Engine
-can be attached at a later time:
+memory on top of the requested amount. This is done so that internal fields used by the Zend 
+Engine can be attached at a later time:
 
 ![data arrangement](img/allocation-for-object.png)
 
-You usually have no need to directly use these allocators as your function handlers will receive 
-them automatically at appropriate situations:
+You usually have no need to directly reference these allocators as your function handlers will 
+receive them automatically at appropriate situations:
 
 ```zig
 const std = @import("std");
@@ -148,6 +148,5 @@ extra bytes in front of the characters it was able to create a new string withou
 memory.
 
 `String.fromOwnSlice()` and `Object.fromCustom()` are the functions responsible for turning 
-pre-allocated memory into actual strings and objects. When these are already created, calls to
-these functions would simply result in the given pointers being shifted forward by a fixed amount.
-
+pre-allocated memory into actual strings and objects. When these are already created, calls would
+simply result in the given pointers being shifted forward by a fixed amount.

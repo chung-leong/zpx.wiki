@@ -192,6 +192,10 @@ pub fn @"call show"(_: *@This(), args: struct {
 <?php
 
 class Person {
+    var $name;
+    var $profession;
+    var $age;
+    
     function __construct($name, $profession, $age) {
         $this->name = $name;
         $this->profession = $profession;
@@ -244,6 +248,10 @@ pub fn @"call show"(_: *@This(), args: struct {
 <?php
 
 class Person {
+    var $name;
+    var $profession;
+    var $age;
+
     function __construct($name, $profession, $age) {
         $this->name = $name;
         $this->profession = $profession;
