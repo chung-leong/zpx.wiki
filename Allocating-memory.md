@@ -1,8 +1,8 @@
 ZPX provides an allocator for allocating memory from PHP. Two kinds of memory can be obtained: 
-persistent memory and pre-request memory. During extension start up, persistent memory is 
-returned. Pre-request memory is returned when a request is being handled. The latter type 
-is actively tracked by PHP and would be freed even if your extension fail to free it. That'd 
-still be considered a leak, however, and should be avoided during normal operation.
+persistent memory and per-request memory. During extension startup, persistent memory is 
+returned. Per-request memory is returned while a request is being handled. The latter type 
+is actively tracked by PHP and would be freed even if your extension fail to free it. Such
+occurence would still be considered leaks, however, and should be avoided during normal operation.
 
 ```zig
 const php = @import("php/root.zig");
@@ -98,12 +98,12 @@ Error: error.OutOfMemory
 ## Specialized allocators
 
 `String.allocator` and `Object.allocator` are specialized allocators that acquire additional 
-memory on top of the required amount so that internal fields used by the Zend Engine can be 
-attached at a later time:
+memory on top of the required amount. This is done so that internal fields used by the Zend Engine
+can be attached at a later time:
 
 ![data arrangement](img/allocation-for-object.png)
 
-You usually have no need to explicitly specify these allocators as your function handlers will 
+You usually have no need to explicitly specify these allocators since your function handlers will
 receive them automatically at appropriate situations:
 
 ```zig
@@ -144,8 +144,9 @@ address of string contents = 0x7577d9a82068
 
 In the example, the function's return value indicated to ZPX that a string would be returned. ZPX
 therefore elected to pass `String.allocator` instead of the regular one. Thanks to the extra bytes
-in front of the string contents it was able to create a new string without allocating new memory.
+in front of the characters it was able to create a new string without allocating new memory.
 
 `String.fromOwnSlice()` and `Object.fromCustom()` are the functions responsible for turning 
 pre-allocated memory into actual strings and objects. When these are already created, calls to
-the functions would simply result in the given pointers being shifted forward by a fixed amount.
+these functions would simply result in the given pointers being shifted forward by a fixed amount.
+

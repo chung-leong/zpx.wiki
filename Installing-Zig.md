@@ -21,5 +21,5 @@ zvm install 0.17.1
 
 Run `zvm -h` to learn more.
 
-```
+---
 [Bootstrapping a new extension](Bootstrapping-a-new-extension)

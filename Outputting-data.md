@@ -28,7 +28,7 @@ show("Hello world", 0xDEAD_BEEF, M_PI, false, [ 'x' => 123, 'y' => 456 ]);
 "Hello world", 0xdeadbeef 3.141592653589793 false .{ .x = 123, .y = 456 }
 ```
 
-Use `write()` to write a block of data, use `flush()` to flush the output stream:
+Use `write()` to write a block of data and `flush()` to flush the output stream:
 
 ```zig
 const php = @import("php/root.zig");

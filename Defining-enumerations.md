@@ -113,8 +113,8 @@ Fruit::cherry->show();
 Fruit #3: cherry
 ```
 
-Static methods are also possible. As with static class methods, the `self` pointer points to a 
-separate static struct:
+Static methods are also possible. As in the case of static class methods, the `self` pointer 
+points to a separate static struct:
 
 ```zig
 const php = @import("php/root.zig");

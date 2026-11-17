@@ -39,8 +39,7 @@ string(11) "Hello world"
 
 ## Class constants
 
-Class constants are declared in the same manner, with the declarations in the struct type given to
-`Class.Custom()`:
+Class constants are declared in a manner similiar to that for global constants:
 
 ```zig
 const php = @import("php/root.zig");
@@ -63,8 +62,8 @@ int(12345)
 
 ## Packed struct
 
-The bit fields of a packed struct are available as class constants when it's used to create a 
-custom class. This provides an alternate way of specifying them:
+Bit fields of a packed struct are available as class constants when it's used to create a 
+custom class. This provides an alternate way of specifying which active fields:
 
 ```zig
 const php = @import("php/root.zig");
