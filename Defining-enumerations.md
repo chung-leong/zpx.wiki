@@ -134,6 +134,7 @@ const Fruit = enum {
                 if (self.special == i) " <-- special" else "",
             });
         }
+        // make the next fruit the special one
         self.special += 1;
         if (self.special >= en.field_names.len) self.special = 0;
     }

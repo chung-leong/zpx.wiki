@@ -1,4 +1,4 @@
-You use `Class.Custom()` to define a custom class. It's a parametric type that accepts a struct 
+We use `Class.Custom()` to define a custom class. It's a parametric type that accepts a struct 
 type as an argument. This struct defines the custom class's behaviors and contents. Having defined
 it, you export the custom class with an `@"export ..."` declaration in `Extension.zig`:
 
@@ -20,6 +20,8 @@ print_r($point);
 ```
 ```
 Point Object
+(
+)
 ```
 
 The example above does not do anything. It appears to be an empty object because the struct has no 
@@ -27,7 +29,7 @@ getter functions attached.
 
 ## Getters and setters
 
-To declare a property getter, you use a `@"get ..."` declaration. You use a `@"set ..."` 
+To declare a property getter, we use a `@"get ..."` declaration. we use a `@"set ..."` 
 decalaration to declare a setter:
 
 ```zig
@@ -117,7 +119,7 @@ pub const @"export Point" = php.Class.Custom(struct {
 
 ## Object initialization
 
-If the struct implements `init()`, the function will be called when an object is created: 
+If the struct implements `init()`, the function will be called when a custom object is created: 
 
 ```zig
 const php = @import("php/root.zig");
@@ -144,9 +146,9 @@ $object = new Example(123, 456);
 init
 ```
 
-Like top-level function meants for PHP, `init()` is expected to accept a single struct. This 
-struct would contain arguments given to the constructor. It can be omitted if the constructor
-does not have arguments.
+Like top-level functions, `init()` is expected to accept a single struct. This struct would 
+contain arguments given to the constructor. It can be omitted if the constructor does not have 
+arguments. The function may return an error union. 
 
 You may choose to implement the in-place variant `initSelf()` instead, if for some reason you need
 a pointer to the object being created:
@@ -203,7 +205,7 @@ Example Object
 )
 ```
 
-The constructor arguments have the same order of as the setters. When auto setters are used, this 
+The constructor arguments have the same order as the setters. When auto setters are used, this 
 is the same order as the fields.
 
 Automatic initialization is only possible when all fields have default values. Otherwise a call 
@@ -231,7 +233,7 @@ Uncaught Exception: not permitted in /home/rwiggum/zpx/test/object-init-test.php
 
 ## Object deinitialization
 
-When the struct type has a `deinit()` function, it'll be called when an object gets 
+When the struct type has a `deinit()` function, it'd be called when an object gets 
 garbage-collected:
 
 ```zig
@@ -253,7 +255,7 @@ $object = null;
 deinit
 ```
 
-When `deinit()` isn't implemented, ZPX would try to automatically free all pointer fields:
+When `deinit()` isn't implemented, ZPX would automatically free all compatible pointer fields:
 
 ```zig
 const php = @import("php/root.zig");
@@ -299,7 +301,7 @@ the first object in the example above.
 ## Instance methods
 
 Object methods are similiar to regular functions. Instead of `Extension`, the `self` argument 
-points to an instance of the struct type that was given to `Class.Custom`:
+points to the custom part of the custom object:
 
 ```zig
 const php = @import("php/root.zig");
@@ -327,7 +329,7 @@ x = 123, y = 456
 ```
 
 Methods receive their arguments through a struct as in the case of top-level functions. Return
-values are likewise automatically converted to the correct PHP type. For instance, if you wish to
+values are likewise automatically converted to the proper PHP types. For instance, if you wish to
 return the same object (you're implementing a "fluent" scheme), you just return the `self` 
 pointer:
 
@@ -374,8 +376,8 @@ x = 12, y = 12
 
 ## Static methods
 
-A static method behaves like an instance methods except its `self` pointer points to a 
-separately defined struct:
+A static method behave like an instance method except its `self` pointer points to a 
+a separately defined struct:
 
 ```zig
 const php = @import("php/root.zig");
@@ -426,7 +428,7 @@ Point Object
 )
 ```
 
-The static struct is a singleton. You can access it in an instance method with the help of 
+This struct is a singleton. You can access it in an instance method with the help of 
 `Singleton(T).get()`. If the struct implements `init()` and `deinit()`, they're invoked at 
 request startup and shutdown respectively:
 

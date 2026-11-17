@@ -172,7 +172,7 @@ flags = .{ .is_good = true, .is_fast = false, .is_cheap = true }
 
 ## Controlling where settings can be set
 
-By default, settings can be altered in both `php.ini` and through `ini_set()`. You can disable the
+By default, settings can be altered in `php.ini` and through `ini_set()`. You can disable the
 latter by appending " (system)" to the setter declaration:
 
 ```zig

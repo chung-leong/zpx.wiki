@@ -1,4 +1,4 @@
-When a class or enum is exported from within a another class, it would show up in that class's
+When a class or enum is exported from within another class, it would show up in that class's
 namespace:
 
 ```zig
@@ -40,8 +40,7 @@ somewhere\out\there\ThatClass\Child\Pet Enum:int
 )
 ```
 
-That class would also gain a constant under the name which holds the full path to the class or 
-enum:
+That class would also gain a constant holding the full path to the class or enum:
 
 ```php
 var_dump(ThatClass::Child);
@@ -69,3 +68,7 @@ somewhere\out\there\ThatClass\Child\Pet Enum:int
     [value] => 1
 )
 ```
+
+---
+[Defining custom classes](Defining-custom-classes) |
+[Defining enumerations](Defining-enumerations)

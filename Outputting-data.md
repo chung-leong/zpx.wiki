@@ -1,4 +1,4 @@
-Use `print()` to output a formatted string to PHP's output stream:
+Use `print()` to send a formatted string to PHP's output stream:
 
 ```zig
 const php = @import("php/root.zig");
