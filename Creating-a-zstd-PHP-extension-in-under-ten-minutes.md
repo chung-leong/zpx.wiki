@@ -85,7 +85,7 @@ pub fn getImports(b: *std.Build, args: anytype) []const std.Build.Module.Import 
 
 ## Creating the extension
 
-Open `Extension.zig` and replace the placeholder code with the following:
+Open `src/Extension.zig` and replace the placeholder code with the following:
 
 ```zig
 const std = @import("std");
@@ -214,7 +214,7 @@ ARM).
 Simply run `./package`:
 
 ```
-Saved php-zig-zstd-0.17.0.zip (698 kb)
+Saved php-zig-zstd-0.17.0.zip (718 kb)
 ```
 
 Now your extension is ready to be shared.
