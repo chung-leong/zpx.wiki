@@ -1,7 +1,7 @@
 In this exercise we're going to create a PHP extension that adds support for 
 [roaring bitmap](https://en.wikipedia.org/wiki/Bitmap_index). We're going to be using the 
 [zroaring library](https://github.com/archaistvolts/zroaring). It seems the most mature of the 
-available projects and its supports Zig 0.17.x.
+available projects and it supports Zig 0.17.x.
 
 ## Getting started
 
@@ -28,7 +28,7 @@ pub const @"export zig\\roaring\\Bitmap" = php.Class.Custom(@import("Bitmap.zig"
 ```
 
 Our extension will export a single class: `Bitmap`. Its implemention will be stored in 
-`Bitmap.zig`. Let us create that now. We'll start out with a basic skeleton:
+`src/Bitmap.zig`. Let us create that now. We'll begin with the basic skeleton:
 
 ```zig
 const php = @import("php/root.zig");
@@ -109,6 +109,7 @@ echo $bm[1234];
 $bm[888] = true;
 echo isset($bm[4567]), "\n";
 unset($bm[777]);
+echo count($bm), "\n";
 unset($bm);
 ```
 
@@ -189,7 +190,7 @@ pub fn deinit(self: *@This()) void {
 }
 ```
 
-In `readDimension` we read it:
+In `readDimension()` we read it:
 
 ```zig
 pub fn readDimension(self: *@This(), key: php.Value, _: php.Value.Access) !php.Value {
@@ -200,7 +201,7 @@ pub fn readDimension(self: *@This(), key: php.Value, _: php.Value.Access) !php.V
 ```
 
 Here, we're using `getIntegerAs()` to ensure the number we're getting is within the range of a 
-`u32`. The same is done in `writeDimension`:
+`u32`. The same is done in `writeDimension()`:
 
 ```zig
 pub fn writeDimension(self: *@This(), key: php.Value, value: php.Value) !void {
@@ -216,7 +217,7 @@ pub fn writeDimension(self: *@This(), key: php.Value, value: php.Value) !void {
 When the given value is true, we add the index to the set. Otherwise we remove it.
 
 Conceptually, our bitmap is a giant boolean array with 4294967296 elements. Every possible key 
-yields a value. That means `hasDimension` should always return true:
+yields a value. That means `hasDimension()` should always return true:
 
 ```zig
 pub fn hasDimension(_: *@This(), key: php.Value, _: bool) !bool {
@@ -274,7 +275,7 @@ echo "1234 => {$bm[1234]}\n";
 
 An object's `getProperties` handler is invoked in situations where PHP needs all its properties.
 For example, when `print_r()` is used. Since zroaring provides a standard iterator, we can 
-implement the handler in a straight forward manner:
+implement our handler in a straight forward manner:
 
 ```zig
 pub fn getProperties(self: *@This(), _: php.Object.PropertiesPurpose) ?*php.Array {
@@ -287,7 +288,7 @@ pub fn getProperties(self: *@This(), _: php.Object.PropertiesPurpose) ?*php.Arra
 }
 ```
 
-Let us give our bitmap class an iterator as well so that users can use the `foreach(...)` 
+Let us give our bitmap class an iterator as well so that users can use the `foreach (...)` 
 construct:
 
 ```zig
@@ -355,13 +356,13 @@ pub fn doOperation(opcode: php.Object.Opcode, op1: php.Value, op2: php.Value) !p
         else => return error.IllegalOperation,
     };
     const result: @This() = .{ .bitmap = output };
-    return .fromAny(result, .{});
+    return .createFromStruct(result, .{});
 }
 ```
 
-We use `Value.getCustom()` to obtain instances of our bitmap class. `Value.fromAny()`, meanwhile, 
-would create an object from the a given struct, provided that it has been exported as a custom 
-class. We use this to return the result from zroaring's `and`, `or`, and `xor` functions.
+We use `Value.getCustom()` to obtain instances of our bitmap class. `Value.createFromStruct()`,
+meanwhile, creates an object from the given struct. We use it to return the result from zroaring's
+`and`, `or`, and `xor` functions.
 
 For testing our new code:
 
@@ -471,8 +472,8 @@ pub fn @"get frozen"(self: *@This()) bool {
 ```
 
 Once a bitmap is frozen, its bytes are portable. The user can take these bytes, store them in a 
-database, and recreate the same bitmap with them later. To make the frozen bytes accessible, we're 
-going to implement the casting handler:
+database, and recreate the same bitmap later. To make the frozen bytes accessible, we're going
+to implement the casting handler:
 
 ```zig
 pub fn castObject(self: *@This(), kind: php.Value.Kind) !php.Value {
@@ -519,7 +520,7 @@ pub fn deinit(self: *@This()) void {
 }
 ```
 
-And we need to add a line to `writeDimension()` to prevent it from modifying a frozen bitmap:
+And we need to add a line in `writeDimension()` to prevent it from modifying a frozen bitmap:
 
 ```zig
 pub fn writeDimension(self: *@This(), key: php.Value, value: php.Value) !void {
@@ -545,7 +546,7 @@ pub fn compareWith(self: *@This(), other_value: php.Value) !c_int {
 }
 ```
 
-The function is expected to return the same values as PHP's "UFO" operator: -1, 0, 1. Since 
+The function is expected to return the same set of values as PHP's "UFO" operator: -1, 0, 1. Since
 in our case only 0 makes logical sense, we resort to a nonsensical pointer comparison when the two
 don't match for consistency sake.
 
@@ -553,5 +554,10 @@ don't match for consistency sake.
 
 I hope you managed to follow the code without problem. If you have any question, feel free to 
 ask me in the [discussion](https://github.com/chung-leong/zpx/discussions) section. With 
-the help of Zig, creating a PHP extension is fairly easy. The possibilities it opens up are 
+the help of Zig, creating a PHP extension is very easy. The possibilities it opens up are 
 endless. This is well worth looking into.
+
+When a module is written in Zig, it tends to be easier to use. Zig is designed to also work with
+C libraries. Many have been specifically packaged to work with the Zig compiler. Visit the GitHub
+page of the [All You Codebase](https://github.com/allyourcodebase) project too see what's 
+available.
